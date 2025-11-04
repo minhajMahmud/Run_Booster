@@ -84,17 +84,17 @@
 
 ### 🧭 Step 1 — Clone the Repository
 
-```bash
-git clone https://github.com/<your-username>/run_booster.git
+bash
+git clone https://github.com/minhajMahmud/Run_Booster.git
 cd run_booster
-```
+
 
 ### 🧱 Step 2 — Compile & Run (Java)
 
-```bash
+bash
 javac src/*.java -d out
 java -cp out Main
-```
+
 
 ### ▶️ Step 3 — Or Run via VS Code
 
