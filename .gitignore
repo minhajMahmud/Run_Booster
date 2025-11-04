@@ -1,0 +1,12 @@
+# Ignore build folders
+# bin/
+
+# Ignore VS Code settings
+.vscode/
+
+# Ignore temporary files
+*.log
+*.tmp
+
+# But keep text files
+!*.txt

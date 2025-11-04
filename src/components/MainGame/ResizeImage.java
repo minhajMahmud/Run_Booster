@@ -1,0 +1,29 @@
+package components.MainGame;
+
+import java.awt.Graphics2D;
+import java.awt.Image;
+import java.awt.image.BufferedImage;
+import java.io.File;
+
+import javax.imageio.ImageIO;
+
+public class ResizeImage {
+    public static BufferedImage getResizedImage(String path, int height) {
+        try {
+            File file = new File("lib/" + path); 
+            BufferedImage originalImage = ImageIO.read(file);
+            double scaleFactor = (double) height / originalImage.getHeight();
+            int targetWidth = (int) (originalImage.getWidth() * scaleFactor);
+            BufferedImage resizedImage = new BufferedImage(targetWidth, height, BufferedImage.TYPE_INT_ARGB);
+            Graphics2D g = resizedImage.createGraphics();
+            g.drawImage(originalImage.getScaledInstance(targetWidth, height, Image.SCALE_SMOOTH), 0, 0, null);
+            g.dispose();
+            // System.out.println("Image: " + path);
+            // System.out.println("Image resized: " + targetWidth + "x" + height);
+            return resizedImage;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+}
