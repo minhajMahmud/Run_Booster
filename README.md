@@ -118,7 +118,6 @@ java -cp out Main
 
 ## 📂 Folder Structure
 
-```
 run_booster/
 │
 ├── assets/               # Sprites, backgrounds, sound effects
@@ -130,7 +129,6 @@ run_booster/
 ├── out/                  # Compiled output (generated)
 ├── README.md
 └── LICENSE
-```
 
 ---
 
@@ -158,7 +156,7 @@ run_booster/
 
 ---
 
-## 🚧 Roadmap
+ 🚧 Roadmap
 
 - [ ] Enemy AI & Boss Fights  
 - [ ] Health Bar System  
@@ -173,8 +171,8 @@ run_booster/
 **👤 Minhaj Mahmud**  
 💼 Software Engineer & Game Developer  
 📧 [mahmudminhaj2003@gmail.com](mailto:mahmudminhaj2003@gmail.com)  
-🌐 [Portfolio](https://your-portfolio-link.com)  
-🐙 [GitHub](https://github.com/<your-username>)
+🌐 [Portfolio](https://mahmud-portfoli.netlify.app/)  
+🐙 [GitHub](https://github.com/minhajMahmud)
 
 ---
 
