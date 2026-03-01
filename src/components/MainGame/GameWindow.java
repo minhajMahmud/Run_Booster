@@ -14,11 +14,14 @@ public class GameWindow implements GameInitial {
     GameSystem gamePanel = new GameSystem(); 
      Game.add(gamePanel);
       Game.addKeyListener(gamePanel); 
+      Game.setFocusable(true);
+      gamePanel.setFocusable(true);
     Game.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); 
         ImageIcon icon = new ImageIcon("lib/IconeGame.png");
         Game.setIconImage(icon.getImage());
     Game.setLocationRelativeTo(null); 
         Game.setVisible(true);
+        gamePanel.requestFocusInWindow();
         Game.setAlwaysOnTop(WINDOW_ALWAYS_ON_TOP);
         startGameLoop(gamePanel);
     }

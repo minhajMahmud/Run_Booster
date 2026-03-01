@@ -1,7 +1,5 @@
 package components.MainGame;
 
-import static components.MainGame.GameSystem.Speed;
-
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics;
@@ -14,16 +12,14 @@ import java.io.IOException;
 
 public class Score implements Drawable {
     // Constants
-    private static final int SCORE_DELTA_TIME = 100 / Speed * 5;
-    private static final DeltaTime DELTA_TIME = new DeltaTime(SCORE_DELTA_TIME);
-    private static final String SCORE_FILE_NAME = "highscore.txt"; 
+    private static final String SCORE_FILE_NAME = "highscore.txt";
     private static final int SCORE_MAX_HIGH_SCORE = 999999;
     private static final int SCORE_MAX_ZEROS = 6;
-    
+
     // State variables
-    private static boolean isPlayed = false;
     private static int highScore = readHighScore();
     public static int score = 0;
+    private long lastScoreTick = 0;
 
     // Constructor
     public Score() {
@@ -58,31 +54,32 @@ public class Score implements Drawable {
 
     // Read the high score from file
     private static int readHighScore() {
-        long highScore = 0;
+        long savedHighScore = 0;
         if (checkFileExistence()) {
-            try {
-                BufferedReader reader = new BufferedReader(new FileReader(SCORE_FILE_NAME));
-                highScore = Long.parseLong(reader.readLine());
-                reader.close();
+            try (BufferedReader reader = new BufferedReader(new FileReader(SCORE_FILE_NAME))) {
+                String content = reader.readLine();
+                if (content != null && !content.isBlank()) {
+                    savedHighScore = Long.parseLong(content.trim());
+                }
             } catch (IOException e) {
-                e.printStackTrace();
+                System.err.println("Failed to read high score: " + e.getMessage());
+            } catch (NumberFormatException e) {
+                System.err.println("Invalid high score value in file, resetting to 0.");
             }
         }
         System.out.println("Score system: High score read");
-        System.out.println("High score: " + highScore);
-        return (int) highScore;
+        System.out.println("High score: " + savedHighScore);
+        return (int) savedHighScore;
     }
 
     // Write the high score to the file if a new high score is achieved
     public void writeHighScore() {
         if (isHighScore()) {
             System.out.println("New high score detected: " + score);
-            try {
-                BufferedWriter writer = new BufferedWriter(new FileWriter(SCORE_FILE_NAME));
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(SCORE_FILE_NAME))) {
                 writer.write(Integer.toString(score));
-                writer.close();
             } catch (IOException e) {
-                e.printStackTrace();
+                System.err.println("Failed to write high score: " + e.getMessage());
             }
             highScore = score;
             System.out.println("Score system: New high score (" + highScore + ")");
@@ -94,8 +91,10 @@ public class Score implements Drawable {
     // Update score over time
     @Override
     public void update() {
-        if (DELTA_TIME.canExecute()) {
-            isPlayed = false;
+        int intervalMs = Math.max(16, 500 / Math.max(1, GameSystem.Speed));
+        long now = System.currentTimeMillis();
+        if (now - lastScoreTick >= intervalMs) {
+            lastScoreTick = now;
             GameSystem.isGameSpeedChanged = false;
             score += 1;
         }
@@ -116,5 +115,6 @@ public class Score implements Drawable {
     public void reset() {
         writeHighScore(); // Ensure high score is written before resetting
         score = 0;
+        lastScoreTick = 0;
     }
 }

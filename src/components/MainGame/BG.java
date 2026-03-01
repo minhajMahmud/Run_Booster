@@ -1,12 +1,9 @@
 package components.MainGame;
 
-import static components.MainGame.GameSystem.Speed;
-
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 
 public class BG implements Drawable {
-    private final int BACKGROUND_SPEED = Speed / 5;
     private BufferedImage backgroundImage;
     private int backgroundX1, backgroundX2;
 
@@ -22,8 +19,9 @@ public class BG implements Drawable {
 
     @Override
     public void update() {
-        backgroundX1 -= BACKGROUND_SPEED;
-        backgroundX2 -= BACKGROUND_SPEED;
+        int backgroundSpeed = Math.max(1, GameSystem.Speed / 5);
+        backgroundX1 -= backgroundSpeed;
+        backgroundX2 -= backgroundSpeed;
         if (backgroundX1 + backgroundImage.getWidth() <= 0) {
             backgroundX1 = backgroundX2 + backgroundImage.getWidth();
         }
